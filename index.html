@@ -3,53 +3,60 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#2563eb">
 <title>SpendLens | Smart Business Finance</title>
 
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 
 :root{
-    --bg:#f4f7fb;
-    --surface:#ffffff;
-    --surface-2:#f8fafc;
-    --border:#e6ebf2;
-
-    --text:#101828;
-    --muted:#667085;
-
     --primary:#2563eb;
     --primary-dark:#1d4ed8;
+    --primary-soft:#eff6ff;
 
-    --green:#12b76a;
-    --red:#f04438;
-    --orange:#f79009;
-    --cyan:#06b6d4;
+    --green:#16a34a;
+    --green-soft:#f0fdf4;
 
-    --sidebar:#0b1220;
-    --sidebar-text:#a8b3c7;
+    --red:#dc2626;
+    --red-soft:#fef2f2;
 
-    --shadow:0 8px 30px rgba(16,24,40,.06);
+    --orange:#ea580c;
+    --purple:#7c3aed;
+
+    --bg:#f5f7fb;
+    --card:#ffffff;
+    --card-soft:#f8fafc;
+
+    --text:#172033;
+    --muted:#6b7280;
+    --border:#e5e7eb;
+
+    --shadow:0 8px 30px rgba(15,23,42,.06);
+    --shadow-hover:0 14px 35px rgba(15,23,42,.10);
+
     --radius:18px;
 }
 
 body.dark{
-    --bg:#070b13;
-    --surface:#0f1724;
-    --surface-2:#131d2d;
-    --border:#202c3d;
+    --bg:#0f172a;
+    --card:#172033;
+    --card-soft:#1d293d;
 
-    --text:#f4f7fb;
-    --muted:#8d9ab0;
+    --text:#f8fafc;
+    --muted:#94a3b8;
+    --border:#263449;
 
-    --sidebar:#050911;
+    --primary-soft:#172554;
 
-    --shadow:0 10px 35px rgba(0,0,0,.25);
+    --green-soft:#052e16;
+    --red-soft:#450a0a;
+
+    --shadow:0 8px 30px rgba(0,0,0,.22);
+    --shadow-hover:0 14px 35px rgba(0,0,0,.35);
 }
 
 *{
@@ -63,7 +70,7 @@ html{
 }
 
 body{
-    font-family:"DM Sans",sans-serif;
+    font-family:Inter,sans-serif;
     background:var(--bg);
     color:var(--text);
     min-height:100vh;
@@ -84,7 +91,7 @@ button{
 button:focus-visible,
 input:focus-visible,
 select:focus-visible{
-    outline:2px solid var(--primary);
+    outline:3px solid rgba(37,99,235,.2);
     outline-offset:2px;
 }
 
@@ -94,174 +101,179 @@ select:focus-visible{
 }
 
 ::-webkit-scrollbar-thumb{
-    background:#aab4c5;
+    background:#cbd5e1;
     border-radius:20px;
 }
 
-::-webkit-scrollbar-track{
-    background:transparent;
+body.dark ::-webkit-scrollbar-thumb{
+    background:#334155;
 }
 
-/* =========================
+/* ==============================
    LAYOUT
-========================= */
+============================== */
 
 .layout{
     min-height:100vh;
-    display:flex;
 }
 
-/* =========================
-   SIDEBAR
-========================= */
-
 .sidebar{
-    width:250px;
-    min-height:100vh;
-    background:var(--sidebar);
     position:fixed;
     left:0;
     top:0;
     bottom:0;
-    z-index:50;
+    width:255px;
+    background:var(--card);
+    border-right:1px solid var(--border);
+    z-index:100;
     display:flex;
     flex-direction:column;
     padding:24px 16px;
-    transition:.3s;
+    transition:.3s ease;
 }
 
 .brand{
     display:flex;
     align-items:center;
     gap:11px;
-    padding:4px 9px 30px;
+    padding:5px 8px 28px;
 }
 
-.brand-logo{
-    width:42px;
-    height:42px;
-    border-radius:12px;
-    background:linear-gradient(135deg,#3b82f6,#2563eb);
-    color:#fff;
+.brand-icon{
+    width:43px;
+    height:43px;
+    border-radius:13px;
+    background:linear-gradient(135deg,#2563eb,#4f46e5);
+    color:white;
     display:grid;
     place-items:center;
     font-family:Manrope,sans-serif;
-    font-weight:800;
     font-size:20px;
-    box-shadow:0 8px 20px rgba(37,99,235,.3);
-}
-
-.brand-title{
-    color:#fff;
-    font-family:Manrope,sans-serif;
-    font-size:17px;
     font-weight:800;
+    box-shadow:0 8px 20px rgba(37,99,235,.25);
 }
 
-.brand-title span{
-    color:#60a5fa;
+.brand-name{
+    font-family:Manrope,sans-serif;
+    font-size:18px;
+    font-weight:800;
+    letter-spacing:-.5px;
+}
+
+.brand-name span{
+    color:var(--primary);
 }
 
 .brand-sub{
-    color:#667085;
+    color:var(--muted);
     font-size:8px;
-    letter-spacing:1.8px;
+    letter-spacing:1.7px;
     margin-top:3px;
 }
 
 .nav-label{
-    color:#566278;
+    color:var(--muted);
     font-size:9px;
-    font-weight:700;
-    letter-spacing:1.5px;
+    font-weight:800;
+    letter-spacing:1.2px;
     padding:0 12px;
-    margin:16px 0 7px;
+    margin:14px 0 7px;
 }
 
 .nav button{
     width:100%;
     border:0;
     background:transparent;
-    color:var(--sidebar-text);
+    color:var(--muted);
     display:flex;
     align-items:center;
     gap:12px;
-    padding:11px 13px;
-    border-radius:10px;
-    margin:2px 0;
-    font-size:12px;
+    padding:12px 13px;
+    min-height:44px;
+    border-radius:11px;
+    margin:3px 0;
     text-align:left;
+    font-size:12px;
+    font-weight:600;
     transition:.2s;
 }
 
 .nav button:hover{
-    color:#fff;
-    background:#121c2c;
+    background:var(--card-soft);
+    color:var(--text);
 }
 
 .nav button.active{
-    background:#17263d;
-    color:#fff;
-    box-shadow:inset 3px 0 0 #3b82f6;
+    background:var(--primary-soft);
+    color:var(--primary);
+    font-weight:700;
 }
 
 .nav-icon{
     width:20px;
     text-align:center;
-    font-size:16px;
+    font-size:17px;
 }
 
-.sidebar-bottom{
+.sidebar-footer{
     margin-top:auto;
-    border-top:1px solid #1b2638;
-    padding:17px 10px 3px;
+    padding:14px;
+    background:var(--card-soft);
+    border:1px solid var(--border);
+    border-radius:13px;
 }
 
-.sidebar-bottom-title{
-    color:#dbe4f1;
-    font-size:10px;
-    font-weight:700;
+.sidebar-footer b{
+    font-size:11px;
 }
 
-.sidebar-bottom-text{
-    color:#667085;
-    font-size:9px;
-    line-height:1.7;
+.sidebar-footer p{
+    color:var(--muted);
+    font-size:9.5px;
+    line-height:1.6;
     margin-top:5px;
 }
 
-/* =========================
+/* ==============================
    MAIN
-========================= */
+============================== */
 
 .main{
-    margin-left:250px;
-    width:calc(100% - 250px);
+    margin-left:255px;
     min-height:100vh;
+    min-width:0;
 }
 
 .topbar{
-    height:70px;
-    background:var(--surface);
+    height:72px;
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(255,255,255,.88);
+    backdrop-filter:blur(12px);
     border-bottom:1px solid var(--border);
+
     display:flex;
     align-items:center;
     justify-content:space-between;
+
     padding:0 30px;
-    position:sticky;
-    top:0;
-    z-index:30;
 }
 
-.top-left{
+body.dark .topbar{
+    background:rgba(15,23,42,.88);
+}
+
+.top-left,
+.top-actions{
     display:flex;
     align-items:center;
     gap:12px;
 }
 
-.page-title{
+.page-heading{
     font-family:Manrope,sans-serif;
-    font-size:16px;
+    font-size:17px;
     font-weight:800;
 }
 
@@ -271,18 +283,12 @@ select:focus-visible{
     margin-top:3px;
 }
 
-.top-actions{
-    display:flex;
-    align-items:center;
-    gap:10px;
-}
-
 .icon-btn{
-    width:37px;
-    height:37px;
-    border-radius:10px;
-    background:var(--surface-2);
+    width:40px;
+    height:40px;
+    border-radius:11px;
     border:1px solid var(--border);
+    background:var(--card);
     color:var(--text);
     display:grid;
     place-items:center;
@@ -290,31 +296,38 @@ select:focus-visible{
 }
 
 .icon-btn:hover{
-    color:#fff;
-    background:var(--primary);
     border-color:var(--primary);
+    color:var(--primary);
+}
+
+.mobile-menu{
+    display:none;
 }
 
 .user{
     display:flex;
     align-items:center;
     gap:9px;
-    margin-left:5px;
+    padding:4px 7px;
+    border:1px solid var(--border);
+    border-radius:999px;
+    background:var(--card);
 }
 
 .avatar{
-    width:35px;
-    height:35px;
+    width:34px;
+    height:34px;
     border-radius:50%;
-    background:#dbeafe;
-    color:#2563eb;
+    background:linear-gradient(135deg,#2563eb,#4f46e5);
+    color:white;
     display:grid;
     place-items:center;
     font-weight:800;
+    font-size:12px;
 }
 
 .user-name{
-    font-size:10.5px;
+    font-size:10px;
     font-weight:700;
 }
 
@@ -324,18 +337,19 @@ select:focus-visible{
     margin-top:2px;
 }
 
-.mobile-menu{
-    display:none;
+.user-info{
+    padding-right:7px;
 }
 
-/* =========================
+/* ==============================
    CONTENT
-========================= */
+============================== */
 
 .content{
+    width:100%;
     max-width:1500px;
     margin:auto;
-    padding:28px 30px 40px;
+    padding:28px;
 }
 
 .page{
@@ -344,64 +358,70 @@ select:focus-visible{
 
 .page.active{
     display:block;
-    animation:pageIn .3s ease;
+    animation:fadeIn .25s ease;
 }
 
-@keyframes pageIn{
+@keyframes fadeIn{
     from{
         opacity:0;
         transform:translateY(8px);
     }
-
     to{
         opacity:1;
         transform:none;
     }
 }
 
-/* =========================
-   INTRO
-========================= */
-
 .intro{
     display:flex;
-    align-items:center;
     justify-content:space-between;
+    align-items:center;
     gap:20px;
     margin-bottom:24px;
 }
 
 .intro h2{
     font-family:Manrope,sans-serif;
-    font-size:25px;
-    font-weight:800;
-    letter-spacing:-.6px;
+    font-size:clamp(20px,2.5vw,28px);
+    line-height:1.2;
+    letter-spacing:-.7px;
 }
 
-.intro h2 span{
+.intro h2 em{
     color:var(--primary);
+    font-style:normal;
 }
 
 .intro p{
     color:var(--muted);
     font-size:11px;
-    margin-top:6px;
+    margin-top:7px;
+    line-height:1.6;
 }
 
-/* =========================
+/* ==============================
    BUTTONS
-========================= */
+============================== */
 
 .btn{
+    min-height:44px;
     border:0;
+    border-radius:11px;
+    padding:11px 17px;
+
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+
     background:var(--primary);
-    color:#fff;
-    padding:11px 16px;
-    border-radius:10px;
-    font-size:10.5px;
+    color:white;
+
+    font-size:11px;
     font-weight:700;
+
+    box-shadow:0 6px 16px rgba(37,99,235,.2);
     transition:.2s;
-    box-shadow:0 5px 15px rgba(37,99,235,.18);
 }
 
 .btn:hover{
@@ -410,13 +430,17 @@ select:focus-visible{
 }
 
 .btn-outline{
+    min-height:42px;
     border:1px solid var(--border);
-    background:var(--surface);
-    color:var(--text);
-    padding:10px 14px;
     border-radius:10px;
+    padding:9px 14px;
+
+    background:var(--card);
+    color:var(--text);
+
     font-size:10px;
     font-weight:600;
+
     transition:.2s;
 }
 
@@ -427,45 +451,45 @@ select:focus-visible{
 
 .btn-danger{
     border:0;
-    background:#fef3f2;
+    border-radius:8px;
+    padding:7px 9px;
+    background:var(--red-soft);
     color:var(--red);
-    padding:6px 9px;
-    border-radius:7px;
     font-size:9px;
+    font-weight:700;
 }
 
-body.dark .btn-danger{
-    background:#29171b;
-}
-
-/* =========================
-   KPI CARDS
-========================= */
+/* ==============================
+   STATS
+============================== */
 
 .stats{
     display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:15px;
-    margin-bottom:20px;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:16px;
+    margin-bottom:18px;
 }
 
 .stat-card{
-    background:var(--surface);
+    background:var(--card);
     border:1px solid var(--border);
     border-radius:var(--radius);
     padding:20px;
     box-shadow:var(--shadow);
     transition:.2s;
+    min-width:0;
 }
 
 .stat-card:hover{
-    transform:translateY(-3px);
+    transform:translateY(-2px);
+    box-shadow:var(--shadow-hover);
 }
 
-.stat-top{
+.stat-head{
     display:flex;
-    justify-content:space-between;
     align-items:center;
+    justify-content:space-between;
+    gap:10px;
 }
 
 .stat-label{
@@ -475,75 +499,76 @@ body.dark .btn-danger{
 }
 
 .stat-icon{
-    width:34px;
-    height:34px;
-    border-radius:9px;
+    width:38px;
+    height:38px;
+    border-radius:11px;
     display:grid;
     place-items:center;
-    font-size:15px;
+    font-size:17px;
 }
 
-.stat-icon.blue{
-    color:#2563eb;
-    background:#eff6ff;
+.i1{
+    color:#15803d;
+    background:#dcfce7;
 }
 
-.stat-icon.green{
-    color:#079455;
-    background:#ecfdf3;
+.i2{
+    color:#dc2626;
+    background:#fee2e2;
 }
 
-.stat-icon.red{
-    color:#d92d20;
-    background:#fef3f2;
+.i3{
+    color:#6d28d9;
+    background:#ede9fe;
 }
 
-.stat-icon.orange{
-    color:#dc6803;
-    background:#fffaeb;
+.i4{
+    color:#1d4ed8;
+    background:#dbeafe;
 }
 
-body.dark .stat-icon.blue{
-    background:#132340;
+body.dark .i1{
+    background:#052e16;
 }
 
-body.dark .stat-icon.green{
-    background:#10271e;
+body.dark .i2{
+    background:#450a0a;
 }
 
-body.dark .stat-icon.red{
-    background:#29171b;
+body.dark .i3{
+    background:#2e1065;
 }
 
-body.dark .stat-icon.orange{
-    background:#292015;
+body.dark .i4{
+    background:#172554;
 }
 
 .stat-value{
     font-family:Manrope,sans-serif;
-    font-size:24px;
+    font-size:clamp(18px,2vw,25px);
     font-weight:800;
-    margin-top:16px;
-    letter-spacing:-.7px;
+    margin:14px 0 6px;
+    letter-spacing:-.6px;
     overflow-wrap:anywhere;
 }
 
-.stat-footer{
+.stat-bottom{
     color:var(--muted);
     font-size:9px;
-    margin-top:5px;
 }
 
-/* =========================
+/* ==============================
    PANELS
-========================= */
+============================== */
 
 .panel{
-    background:var(--surface);
+    background:var(--card);
     border:1px solid var(--border);
     border-radius:var(--radius);
-    padding:20px;
     box-shadow:var(--shadow);
+    padding:20px;
+    margin-bottom:18px;
+    min-width:0;
 }
 
 .panel-head{
@@ -551,7 +576,7 @@ body.dark .stat-icon.orange{
     justify-content:space-between;
     align-items:center;
     gap:12px;
-    margin-bottom:18px;
+    margin-bottom:17px;
 }
 
 .panel-title{
@@ -566,32 +591,50 @@ body.dark .stat-icon.orange{
     margin-top:4px;
 }
 
+.tag{
+    display:inline-flex;
+    align-items:center;
+    min-height:25px;
+    padding:5px 9px;
+    border-radius:999px;
+
+    background:var(--primary-soft);
+    color:var(--primary);
+
+    font-size:8.5px;
+    font-weight:700;
+}
+
+/* ==============================
+   CHARTS
+============================== */
+
 .analytics{
     display:grid;
-    grid-template-columns:1.55fr 1fr;
-    gap:15px;
-    margin-bottom:15px;
+    grid-template-columns:1.5fr 1fr;
+    gap:16px;
 }
 
 .chart-area{
-    height:270px;
     position:relative;
-}
-
-.chart-area.small{
     height:250px;
 }
 
-/* =========================
+.chart-area.small{
+    height:230px;
+}
+
+/* ==============================
    RECENT TRANSACTIONS
-========================= */
+============================== */
 
 .tx-row{
     display:flex;
-    align-items:center;
     justify-content:space-between;
-    gap:10px;
-    padding:13px 5px;
+    align-items:center;
+    gap:12px;
+
+    padding:12px 5px;
     border-bottom:1px solid var(--border);
 }
 
@@ -602,36 +645,36 @@ body.dark .stat-icon.orange{
 .tx-info{
     display:flex;
     align-items:center;
-    gap:11px;
+    gap:10px;
     min-width:0;
 }
 
 .tx-icon{
     width:37px;
     height:37px;
+    flex-shrink:0;
     border-radius:10px;
     display:grid;
     place-items:center;
-    flex-shrink:0;
     font-size:16px;
 }
 
 .tx-icon.in{
-    background:#ecfdf3;
-    color:#079455;
+    color:#15803d;
+    background:#dcfce7;
 }
 
 .tx-icon.out{
-    background:#fef3f2;
-    color:#d92d20;
+    color:#dc2626;
+    background:#fee2e2;
 }
 
 body.dark .tx-icon.in{
-    background:#10271e;
+    background:#052e16;
 }
 
 body.dark .tx-icon.out{
-    background:#29171b;
+    background:#450a0a;
 }
 
 .tx-name{
@@ -647,7 +690,7 @@ body.dark .tx-icon.out{
 }
 
 .tx-amount{
-    font-size:11px;
+    font-size:10.5px;
     font-weight:700;
     white-space:nowrap;
 }
@@ -660,98 +703,49 @@ body.dark .tx-icon.out{
     color:var(--red);
 }
 
-/* =========================
+/* ==============================
    TABLE
-========================= */
+============================== */
 
 .table-wrap{
+    width:100%;
     overflow-x:auto;
+    border:1px solid var(--border);
+    border-radius:12px;
 }
 
 table{
     width:100%;
+    min-width:650px;
     border-collapse:collapse;
-    min-width:600px;
 }
 
 th,
 td{
-    padding:13px 10px;
-    border-bottom:1px solid var(--border);
+    padding:13px 12px;
     text-align:left;
-    font-size:10px;
+    border-bottom:1px solid var(--border);
+    font-size:9.5px;
 }
 
 th{
     color:var(--muted);
-    font-size:8.5px;
-    font-weight:700;
+    font-size:8px;
     letter-spacing:.7px;
+    background:var(--card-soft);
 }
 
-tbody tr{
-    transition:.15s;
+tbody tr:last-child td{
+    border-bottom:0;
 }
 
 tbody tr:hover{
-    background:var(--surface-2);
+    background:var(--card-soft);
 }
 
-.tag{
-    display:inline-block;
-    padding:5px 8px;
-    border-radius:6px;
-    background:#eff6ff;
-    color:#2563eb;
-    font-size:8px;
-    font-weight:700;
-}
-
-body.dark .tag{
-    background:#132340;
-}
-
-/* =========================
-   SEARCH
-========================= */
-
-.filters{
-    display:flex;
-    gap:8px;
-    flex-wrap:wrap;
-    margin-bottom:16px;
-}
-
-.search,
-.select,
-.field input,
-.field select,
-.chat-input input{
-    height:42px;
-    border:1px solid var(--border);
-    background:var(--surface-2);
-    color:var(--text);
-    border-radius:9px;
-    padding:0 12px;
-    font-size:10px;
-    outline:none;
-}
-
-.search{
-    min-width:240px;
-}
-
-.search:focus,
-.select:focus,
-.field input:focus,
-.field select:focus,
-.chat-input input:focus{
-    border-color:var(--primary);
-}
-
-/* =========================
+/* ==============================
    FORMS
-========================= */
+============================== */
 
 .field-grid{
     display:grid;
@@ -763,28 +757,71 @@ body.dark .tag{
     display:block;
     color:var(--muted);
     font-size:8.5px;
-    font-weight:700;
-    letter-spacing:.7px;
+    font-weight:800;
+    letter-spacing:.5px;
     margin-bottom:7px;
 }
 
 .field input,
 .field select{
     width:100%;
+    height:44px;
+
+    border:1px solid var(--border);
+    border-radius:10px;
+
+    background:var(--card-soft);
+    color:var(--text);
+
+    padding:0 12px;
+    font-size:10.5px;
+
+    transition:.2s;
+}
+
+.field input:focus,
+.field select:focus{
+    border-color:var(--primary);
+    background:var(--card);
 }
 
 .form-actions{
     display:flex;
-    gap:8px;
+    gap:9px;
     margin-top:20px;
 }
 
-/* =========================
-   BUDGET
-========================= */
+/* ==============================
+   SEARCH
+============================== */
+
+.search-input,
+.select{
+    height:42px;
+    border:1px solid var(--border);
+    border-radius:10px;
+    background:var(--card-soft);
+    color:var(--text);
+    padding:0 12px;
+    font-size:10px;
+}
+
+.search-input{
+    width:min(360px,100%);
+}
+
+.search-input:focus,
+.select:focus{
+    outline:none;
+    border-color:var(--primary);
+}
+
+/* ==============================
+   BUDGETS
+============================== */
 
 .budget-item{
-    padding:17px 3px;
+    padding:16px 4px;
     border-bottom:1px solid var(--border);
 }
 
@@ -795,27 +832,24 @@ body.dark .tag{
 .budget-top{
     display:flex;
     justify-content:space-between;
+    align-items:center;
     gap:10px;
     font-size:10.5px;
 }
 
 .progress{
     height:7px;
-    background:#e9edf3;
+    background:var(--border);
     border-radius:20px;
     overflow:hidden;
     margin:11px 0 7px;
 }
 
-body.dark .progress{
-    background:#1c2736;
-}
-
 .progress span{
     height:100%;
     display:block;
+    background:var(--primary);
     border-radius:20px;
-    background:linear-gradient(90deg,#2563eb,#06b6d4);
 }
 
 .muted{
@@ -823,131 +857,182 @@ body.dark .progress{
     font-size:9.5px;
 }
 
-/* =========================
+/* ==============================
    INSIGHTS
-========================= */
+============================== */
 
-.insight{
-    padding:17px;
+.insight-card{
+    background:var(--card-soft);
     border:1px solid var(--border);
     border-radius:13px;
+    padding:15px;
     margin-top:12px;
-    background:var(--surface-2);
 }
 
-.insight h4{
+.insight-card h4{
     font-family:Manrope,sans-serif;
     font-size:11px;
     font-weight:800;
 }
 
-.insight p{
+.insight-card p{
     color:var(--muted);
-    font-size:10px;
+    font-size:9.5px;
     line-height:1.7;
     margin-top:6px;
 }
 
-/* =========================
+/* ==============================
    CHAT
-========================= */
+============================== */
 
 .chat-box{
-    height:330px;
+    height:320px;
     overflow-y:auto;
-    padding:4px;
+    padding:5px;
+    border:1px solid var(--border);
+    border-radius:13px;
+    background:var(--card-soft);
 }
 
 .message{
-    max-width:78%;
+    max-width:82%;
     width:max-content;
-    background:var(--surface-2);
+
+    background:var(--card);
     border:1px solid var(--border);
-    border-radius:12px 12px 12px 3px;
+
+    border-radius:14px 14px 14px 4px;
+
     padding:11px 13px;
+    margin:9px 0;
+
     font-size:10.5px;
-    line-height:1.7;
-    margin:10px 0;
+    line-height:1.6;
+
+    overflow-wrap:anywhere;
 }
 
 .message.user{
     margin-left:auto;
-    color:#fff;
     background:var(--primary);
+    color:white;
     border-color:var(--primary);
-    border-radius:12px 12px 3px 12px;
+    border-radius:14px 14px 4px 14px;
 }
 
 .chat-input{
     display:flex;
     gap:8px;
-    margin-top:8px;
+    margin-top:9px;
 }
 
 .chat-input input{
     flex:1;
+    min-width:0;
+    height:44px;
+
+    border:1px solid var(--border);
+    border-radius:10px;
+
+    background:var(--card-soft);
+    color:var(--text);
+
+    padding:0 13px;
+    font-size:10.5px;
 }
 
-/* =========================
+.chat-input input:focus{
+    outline:none;
+    border-color:var(--primary);
+}
+
+/* ==============================
    EMPTY
-========================= */
+============================== */
 
 .empty{
     color:var(--muted);
-    font-size:10px;
     text-align:center;
-    padding:22px 0;
-}
-
-/* =========================
-   TOAST
-========================= */
-
-.toast{
-    position:fixed;
-    right:24px;
-    bottom:24px;
-    background:#101828;
-    color:#fff;
-    padding:12px 17px;
-    border-radius:9px;
+    padding:24px 10px;
     font-size:10px;
-    box-shadow:0 10px 30px rgba(0,0,0,.2);
-    opacity:0;
-    transform:translateY(12px);
-    pointer-events:none;
-    transition:.25s;
-    z-index:100;
 }
 
-.toast.show{
-    opacity:1;
-    transform:none;
-}
-
-/* =========================
-   MOBILE
-========================= */
+/* ==============================
+   MOBILE OVERLAY
+============================== */
 
 .overlay{
     display:none;
 }
 
+.close-sidebar{
+    display:none;
+}
+
+/* ==============================
+   TOAST
+============================== */
+
+.toast{
+    position:fixed;
+    left:50%;
+    bottom:25px;
+    transform:translate(-50%,20px);
+
+    z-index:300;
+
+    background:#111827;
+    color:white;
+
+    padding:12px 17px;
+    border-radius:11px;
+
+    font-size:10px;
+
+    opacity:0;
+    pointer-events:none;
+
+    transition:.25s;
+    box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+
+.toast.show{
+    opacity:1;
+    transform:translate(-50%,0);
+}
+
+/* ==============================
+   TABLET
+============================== */
+
 @media(max-width:1100px){
 
     .stats{
-        grid-template-columns:repeat(2,1fr);
+        grid-template-columns:repeat(2,minmax(0,1fr));
     }
 
     .analytics{
         grid-template-columns:1fr;
     }
+
 }
+
+/* ==============================
+   MOBILE
+============================== */
 
 @media(max-width:760px){
 
     .sidebar{
-        transform:translateX(-100%);
+        width:280px;
+        left:0;
+        top:0;
+        bottom:0;
+
+        transform:translateX(-105%);
+
+        box-shadow:15px 0 40px rgba(0,0,0,.15);
     }
 
     .sidebar.open{
@@ -958,8 +1043,9 @@ body.dark .progress{
         display:block;
         position:fixed;
         inset:0;
-        background:rgba(0,0,0,.45);
-        z-index:40;
+        z-index:90;
+        background:rgba(15,23,42,.45);
+        backdrop-filter:blur(3px);
     }
 
     .main{
@@ -967,12 +1053,21 @@ body.dark .progress{
         width:100%;
     }
 
+    .topbar{
+        height:64px;
+        padding:0 14px;
+    }
+
     .mobile-menu{
         display:grid;
     }
 
-    .topbar{
-        padding:0 16px;
+    .page-heading{
+        font-size:15px;
+    }
+
+    .breadcrumb{
+        display:none;
     }
 
     .user-info{
@@ -980,39 +1075,47 @@ body.dark .progress{
     }
 
     .content{
-        padding:22px 15px 30px;
+        padding:20px 14px 30px;
     }
 
     .intro{
         align-items:flex-start;
-    }
-
-    .intro h2{
-        font-size:20px;
-    }
-
-    .field-grid{
-        grid-template-columns:1fr;
-    }
-}
-
-@media(max-width:500px){
-
-    .stats{
-        grid-template-columns:1fr;
-    }
-
-    .intro{
         flex-direction:column;
+        gap:14px;
     }
 
     .intro .btn{
         width:100%;
     }
 
-    .search{
-        width:100%;
-        min-width:0;
+    .stats{
+        grid-template-columns:1fr 1fr;
+        gap:10px;
+    }
+
+    .stat-card{
+        padding:15px;
+        border-radius:14px;
+    }
+
+    .stat-icon{
+        width:34px;
+        height:34px;
+        font-size:14px;
+    }
+
+    .stat-value{
+        font-size:18px;
+        margin:11px 0 5px;
+    }
+
+    .panel{
+        padding:15px;
+        border-radius:15px;
+    }
+
+    .panel-head{
+        align-items:flex-start;
     }
 
     .chart-area{
@@ -1022,6 +1125,149 @@ body.dark .progress{
     .chart-area.small{
         height:220px;
     }
+
+    .field-grid{
+        grid-template-columns:1fr;
+        gap:13px;
+    }
+
+    .form-actions{
+        flex-direction:column;
+    }
+
+    .form-actions .btn,
+    .form-actions .btn-outline{
+        width:100%;
+    }
+
+    .search-input{
+        width:100%;
+    }
+
+    .select{
+        width:100%;
+    }
+
+    .chat-input{
+        flex-direction:column;
+    }
+
+    .chat-input .btn{
+        width:100%;
+    }
+
+    .message{
+        max-width:90%;
+    }
+
+    .tx-row{
+        padding:11px 2px;
+    }
+
+    .tx-name{
+        font-size:10px;
+    }
+
+    .tx-detail{
+        font-size:8.5px;
+    }
+
+    .tx-amount{
+        font-size:9.5px;
+    }
+
+}
+
+/* ==============================
+   SMALL MOBILE
+============================== */
+
+@media(max-width:430px){
+
+    .stats{
+        grid-template-columns:1fr;
+    }
+
+    .stat-card{
+        display:flex;
+        align-items:center;
+        gap:13px;
+        padding:14px;
+    }
+
+    .stat-head{
+        flex:1;
+    }
+
+    .stat-value{
+        margin:0;
+        font-size:17px;
+    }
+
+    .stat-bottom{
+        display:none;
+    }
+
+    .stat-card .stat-head{
+        flex-direction:row-reverse;
+        justify-content:flex-end;
+    }
+
+    .stat-card .stat-head .stat-label{
+        flex:1;
+    }
+
+    .panel-title{
+        font-size:12px;
+    }
+
+    .intro h2{
+        font-size:20px;
+    }
+
+    .top-actions{
+        gap:6px;
+    }
+
+    .icon-btn{
+        width:38px;
+        height:38px;
+    }
+
+    .user{
+        padding:3px;
+    }
+
+    .avatar{
+        width:32px;
+        height:32px;
+    }
+
+}
+
+/* ==============================
+   VERY SMALL
+============================== */
+
+@media(max-width:340px){
+
+    .content{
+        padding-left:10px;
+        padding-right:10px;
+    }
+
+    .panel{
+        padding:12px;
+    }
+
+    .stat-card{
+        padding:12px;
+    }
+
+    .intro h2{
+        font-size:18px;
+    }
+
 }
 
 </style>
@@ -1031,30 +1277,22 @@ body.dark .progress{
 
 <div class="layout">
 
-<!-- =========================
-     SIDEBAR
-========================= -->
-
+<!-- SIDEBAR -->
 <aside class="sidebar" id="sidebar">
 
     <div class="brand">
-
-        <div class="brand-logo">
-            S
-        </div>
+        <div class="brand-icon">S</div>
 
         <div>
-            <div class="brand-title">
+            <div class="brand-name">
                 Spend<span>Lens</span>
             </div>
 
             <div class="brand-sub">
-                FINANCE PLATFORM
+                FINANCE INTELLIGENCE
             </div>
         </div>
-
     </div>
-
 
     <nav class="nav">
 
@@ -1087,14 +1325,13 @@ body.dark .progress{
             Udhaar Manager
         </button>
 
-
         <div class="nav-label">
-            ANALYTICS
+            INTELLIGENCE
         </div>
 
         <button data-page="insights"
                 onclick="navigate('insights',this)">
-            <span class="nav-icon">✦</span>
+            <span class="nav-icon">✧</span>
             AI Insights
         </button>
 
@@ -1112,17 +1349,11 @@ body.dark .progress{
 
     </nav>
 
-
-    <div class="sidebar-bottom">
-
-        <div class="sidebar-bottom-title">
-            SpendLens
-        </div>
-
-        <div class="sidebar-bottom-text">
-            Simple financial management for growing businesses.
-        </div>
-
+    <div class="sidebar-footer">
+        <b>✦ SpendLens</b>
+        <p>
+            Your business finances, organized in one place.
+        </p>
     </div>
 
 </aside>
@@ -1134,12 +1365,8 @@ body.dark .progress{
 </div>
 
 
-<!-- =========================
-     MAIN
-========================= -->
-
+<!-- MAIN -->
 <main class="main">
-
 
 <header class="topbar">
 
@@ -1151,8 +1378,7 @@ body.dark .progress{
         </button>
 
         <div>
-
-            <div class="page-title"
+            <div class="page-heading"
                  id="pageHeading">
                 Dashboard
             </div>
@@ -1163,7 +1389,6 @@ body.dark .progress{
                     Dashboard
                 </span>
             </div>
-
         </div>
 
     </div>
@@ -1172,8 +1397,8 @@ body.dark .progress{
     <div class="top-actions">
 
         <button class="icon-btn"
-                id="themeButton"
-                onclick="toggleTheme()">
+                onclick="toggleTheme()"
+                id="themeButton">
             ☾
         </button>
 
@@ -1205,9 +1430,7 @@ body.dark .progress{
 <div class="content">
 
 
-<!-- =========================
-     DASHBOARD
-========================= -->
+<!-- ================= DASHBOARD ================= -->
 
 <section class="page active"
          id="dashboard">
@@ -1215,16 +1438,14 @@ body.dark .progress{
     <div class="intro">
 
         <div>
-
             <h2>
-                Financial
-                <span>Overview</span>
+                Good business starts with
+                <em>clarity</em>.
             </h2>
 
             <p>
-                Monitor your business performance from one place.
+                Here's an overview of your business finances.
             </p>
-
         </div>
 
         <button class="btn"
@@ -1237,19 +1458,16 @@ body.dark .progress{
 
     <div class="stats">
 
-
         <div class="stat-card">
 
-            <div class="stat-top">
-
+            <div class="stat-head">
                 <span class="stat-label">
-                    TOTAL INCOME
+                    Total Income
                 </span>
 
-                <span class="stat-icon green">
+                <span class="stat-icon i1">
                     ↗
                 </span>
-
             </div>
 
             <div class="stat-value"
@@ -1257,8 +1475,8 @@ body.dark .progress{
                 Rs 0
             </div>
 
-            <div class="stat-footer">
-                Total money received
+            <div class="stat-bottom">
+                Money received
             </div>
 
         </div>
@@ -1266,16 +1484,14 @@ body.dark .progress{
 
         <div class="stat-card">
 
-            <div class="stat-top">
-
+            <div class="stat-head">
                 <span class="stat-label">
-                    TOTAL EXPENSES
+                    Total Expenses
                 </span>
 
-                <span class="stat-icon red">
+                <span class="stat-icon i2">
                     ↙
                 </span>
-
             </div>
 
             <div class="stat-value"
@@ -1283,8 +1499,8 @@ body.dark .progress{
                 Rs 0
             </div>
 
-            <div class="stat-footer">
-                Total money spent
+            <div class="stat-bottom">
+                Money spent
             </div>
 
         </div>
@@ -1292,16 +1508,14 @@ body.dark .progress{
 
         <div class="stat-card">
 
-            <div class="stat-top">
-
+            <div class="stat-head">
                 <span class="stat-label">
-                    NET PROFIT
+                    Net Profit
                 </span>
 
-                <span class="stat-icon blue">
+                <span class="stat-icon i3">
                     ◈
                 </span>
-
             </div>
 
             <div class="stat-value"
@@ -1309,7 +1523,7 @@ body.dark .progress{
                 Rs 0
             </div>
 
-            <div class="stat-footer">
+            <div class="stat-bottom">
                 Income minus expenses
             </div>
 
@@ -1318,16 +1532,14 @@ body.dark .progress{
 
         <div class="stat-card">
 
-            <div class="stat-top">
-
+            <div class="stat-head">
                 <span class="stat-label">
-                    TRANSACTIONS
+                    Transactions
                 </span>
 
-                <span class="stat-icon orange">
+                <span class="stat-icon i4">
                     ▤
                 </span>
-
             </div>
 
             <div class="stat-value"
@@ -1335,7 +1547,7 @@ body.dark .progress{
                 0
             </div>
 
-            <div class="stat-footer">
+            <div class="stat-bottom">
                 Recorded activities
             </div>
 
@@ -1346,25 +1558,22 @@ body.dark .progress{
 
     <div class="analytics">
 
-
         <div class="panel">
 
             <div class="panel-head">
 
                 <div>
-
                     <div class="panel-title">
-                        Cash Flow
+                        Cash Flow Overview
                     </div>
 
                     <div class="panel-sub">
-                        Income vs expenses
+                        Income compared with expenses
                     </div>
-
                 </div>
 
                 <span class="tag">
-                    Overview
+                    All time
                 </span>
 
             </div>
@@ -1381,15 +1590,13 @@ body.dark .progress{
             <div class="panel-head">
 
                 <div>
-
                     <div class="panel-title">
                         Expense Breakdown
                     </div>
 
                     <div class="panel-sub">
-                        Spending by category
+                        Your spending categories
                     </div>
-
                 </div>
 
             </div>
@@ -1408,20 +1615,18 @@ body.dark .progress{
         <div class="panel-head">
 
             <div>
-
                 <div class="panel-title">
                     Recent Transactions
                 </div>
 
                 <div class="panel-sub">
-                    Latest financial activity
+                    Your latest business activities
                 </div>
-
             </div>
 
             <button class="btn-outline"
                     onclick="navigate('transactions')">
-                View All →
+                View all →
             </button>
 
         </div>
@@ -1433,9 +1638,7 @@ body.dark .progress{
 </section>
 
 
-<!-- =========================
-     ADD TRANSACTION
-========================= -->
+<!-- ================= ADD ================= -->
 
 <section class="page"
          id="add">
@@ -1443,16 +1646,14 @@ body.dark .progress{
     <div class="intro">
 
         <div>
-
             <h2>
-                Add
-                <span>Transaction</span>
+                Add a
+                <em>transaction</em>
             </h2>
 
             <p>
-                Record income or expenses.
+                Record money coming into or going out of your business.
             </p>
-
         </div>
 
     </div>
@@ -1463,7 +1664,7 @@ body.dark .progress{
         <div class="panel-head">
 
             <div class="panel-title">
-                Transaction Details
+                Transaction details
             </div>
 
         </div>
@@ -1473,15 +1674,13 @@ body.dark .progress{
 
             <div class="field-grid">
 
-
                 <div class="field">
 
-                    <label>
+                    <label for="type">
                         TRANSACTION TYPE
                     </label>
 
                     <select id="type">
-
                         <option value="income">
                             Income
                         </option>
@@ -1489,7 +1688,6 @@ body.dark .progress{
                         <option value="expense">
                             Expense
                         </option>
-
                     </select>
 
                 </div>
@@ -1497,7 +1695,7 @@ body.dark .progress{
 
                 <div class="field">
 
-                    <label>
+                    <label for="amount">
                         AMOUNT (PKR)
                     </label>
 
@@ -1512,7 +1710,7 @@ body.dark .progress{
 
                 <div class="field">
 
-                    <label>
+                    <label for="category">
                         CATEGORY
                     </label>
 
@@ -1533,7 +1731,7 @@ body.dark .progress{
 
                 <div class="field">
 
-                    <label>
+                    <label for="payment">
                         PAYMENT METHOD
                     </label>
 
@@ -1551,7 +1749,7 @@ body.dark .progress{
 
                 <div class="field">
 
-                    <label>
+                    <label for="description">
                         DESCRIPTION
                     </label>
 
@@ -1564,7 +1762,7 @@ body.dark .progress{
 
                 <div class="field">
 
-                    <label>
+                    <label for="date">
                         DATE
                     </label>
 
@@ -1573,7 +1771,6 @@ body.dark .progress{
                            required>
 
                 </div>
-
 
             </div>
 
@@ -1587,7 +1784,7 @@ body.dark .progress{
 
                 <button class="btn-outline"
                         type="reset">
-                    Clear
+                    Clear Form
                 </button>
 
             </div>
@@ -1599,9 +1796,7 @@ body.dark .progress{
 </section>
 
 
-<!-- =========================
-     TRANSACTIONS
-========================= -->
+<!-- ================= TRANSACTIONS ================= -->
 
 <section class="page"
          id="transactions">
@@ -1609,16 +1804,14 @@ body.dark .progress{
     <div class="intro">
 
         <div>
-
             <h2>
                 All
-                <span>Transactions</span>
+                <em>transactions</em>
             </h2>
 
             <p>
-                Search and review financial records.
+                Search and review your business records.
             </p>
-
         </div>
 
         <button class="btn"
@@ -1634,7 +1827,7 @@ body.dark .progress{
         <div class="panel-head">
 
             <div class="panel-title">
-                Transaction History
+                Transaction history
             </div>
 
             <span class="tag"
@@ -1645,11 +1838,11 @@ body.dark .progress{
         </div>
 
 
-        <div class="filters">
+        <div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:15px">
 
-            <input class="search"
+            <input class="search-input"
                    id="searchTransactions"
-                   placeholder="Search transactions..."
+                   placeholder="Search description or category..."
                    oninput="renderTransactions()">
 
             <select class="select"
@@ -1657,7 +1850,7 @@ body.dark .progress{
                     onchange="renderTransactions()">
 
                 <option value="all">
-                    All Types
+                    All types
                 </option>
 
                 <option value="income">
@@ -1680,27 +1873,11 @@ body.dark .progress{
                 <thead>
 
                     <tr>
-
-                        <th>
-                            DESCRIPTION
-                        </th>
-
-                        <th>
-                            CATEGORY
-                        </th>
-
-                        <th>
-                            DATE
-                        </th>
-
-                        <th>
-                            PAYMENT
-                        </th>
-
-                        <th>
-                            AMOUNT
-                        </th>
-
+                        <th>DESCRIPTION</th>
+                        <th>CATEGORY</th>
+                        <th>DATE</th>
+                        <th>PAYMENT</th>
+                        <th>AMOUNT</th>
                     </tr>
 
                 </thead>
@@ -1716,9 +1893,7 @@ body.dark .progress{
 </section>
 
 
-<!-- =========================
-     BUDGETS
-========================= -->
+<!-- ================= BUDGET ================= -->
 
 <section class="page"
          id="budgets">
@@ -1726,16 +1901,14 @@ body.dark .progress{
     <div class="intro">
 
         <div>
-
             <h2>
                 Budget
-                <span>Management</span>
+                <em>management</em>
             </h2>
 
             <p>
-                Set limits and control your expenses.
+                Set spending limits and keep track of expenses.
             </p>
-
         </div>
 
     </div>
@@ -1744,17 +1917,16 @@ body.dark .progress{
     <div class="panel">
 
         <div class="panel-title">
-            Create Budget
+            Create a budget
         </div>
 
         <br>
 
         <div class="field-grid">
 
-
             <div class="field">
 
-                <label>
+                <label for="budgetCategory">
                     CATEGORY
                 </label>
 
@@ -1774,8 +1946,8 @@ body.dark .progress{
 
             <div class="field">
 
-                <label>
-                    MONTHLY LIMIT
+                <label for="budgetAmount">
+                    MONTHLY LIMIT (PKR)
                 </label>
 
                 <input id="budgetAmount"
@@ -1794,7 +1966,6 @@ body.dark .progress{
             Create Budget
         </button>
 
-
         <div id="budgetList"></div>
 
     </div>
@@ -1802,9 +1973,7 @@ body.dark .progress{
 </section>
 
 
-<!-- =========================
-     UDHAAR
-========================= -->
+<!-- ================= UDHAAR ================= -->
 
 <section class="page"
          id="udhaar">
@@ -1812,16 +1981,14 @@ body.dark .progress{
     <div class="intro">
 
         <div>
-
             <h2>
                 Udhaar
-                <span>Manager</span>
+                <em>manager</em>
             </h2>
 
             <p>
-                Manage customer credit and outstanding balances.
+                Keep track of customer credit and outstanding balances.
             </p>
-
         </div>
 
     </div>
@@ -1830,18 +1997,16 @@ body.dark .progress{
     <div class="panel">
 
         <div class="panel-title">
-            Add Customer Credit
+            Add customer credit
         </div>
 
         <br>
 
-
         <div class="field-grid">
-
 
             <div class="field">
 
-                <label>
+                <label for="customer">
                     CUSTOMER NAME
                 </label>
 
@@ -1854,8 +2019,8 @@ body.dark .progress{
 
             <div class="field">
 
-                <label>
-                    AMOUNT
+                <label for="creditAmount">
+                    AMOUNT (PKR)
                 </label>
 
                 <input id="creditAmount"
@@ -1868,7 +2033,7 @@ body.dark .progress{
 
             <div class="field">
 
-                <label>
+                <label for="dueDate">
                     DUE DATE
                 </label>
 
@@ -1877,9 +2042,7 @@ body.dark .progress{
 
             </div>
 
-
         </div>
-
 
         <br>
 
@@ -1888,7 +2051,6 @@ body.dark .progress{
             Add Credit
         </button>
 
-
         <div id="creditList"></div>
 
     </div>
@@ -1896,9 +2058,7 @@ body.dark .progress{
 </section>
 
 
-<!-- =========================
-     INSIGHTS
-========================= -->
+<!-- ================= INSIGHTS ================= -->
 
 <section class="page"
          id="insights">
@@ -1906,16 +2066,14 @@ body.dark .progress{
     <div class="intro">
 
         <div>
-
             <h2>
                 Business
-                <span>Insights</span>
+                <em>insights</em>
             </h2>
 
             <p>
-                Understand your financial performance.
+                Understand your financial performance with helpful observations.
             </p>
-
         </div>
 
     </div>
@@ -1924,44 +2082,44 @@ body.dark .progress{
     <div class="panel">
 
         <div class="panel-title">
-            Financial Analysis
+            Your business analysis
         </div>
 
 
-        <div class="insight">
+        <div class="insight-card">
 
             <h4>
-                ✦ Profit Overview
+                ✧ Profit Overview
             </h4>
 
             <p id="profitInsight">
-                Add transactions to see your performance.
+                Add transactions to see your business performance.
             </p>
 
         </div>
 
 
-        <div class="insight">
+        <div class="insight-card">
 
             <h4>
                 ◈ Expense Analysis
             </h4>
 
             <p id="expenseInsight">
-                Expense analysis will appear here.
+                Your expense analysis will appear here.
             </p>
 
         </div>
 
 
-        <div class="insight">
+        <div class="insight-card">
 
             <h4>
-                ↗ Business Tip
+                ↗ Helpful Business Tip
             </h4>
 
             <p>
-                Keep your financial records updated and review your expenses regularly.
+                Keep your financial records updated. Reviewing expenses regularly can help you understand where your money goes.
             </p>
 
         </div>
@@ -1969,9 +2127,7 @@ body.dark .progress{
 
         <p class="muted"
            style="margin-top:14px">
-
-            Insights are calculated locally from your records.
-
+            These are demo insights calculated from your records, not AI-generated advice.
         </p>
 
     </div>
@@ -1979,9 +2135,7 @@ body.dark .progress{
 </section>
 
 
-<!-- =========================
-     REPORTS
-========================= -->
+<!-- ================= REPORTS ================= -->
 
 <section class="page"
          id="reports">
@@ -1989,16 +2143,14 @@ body.dark .progress{
     <div class="intro">
 
         <div>
-
             <h2>
                 Financial
-                <span>Reports</span>
+                <em>reports</em>
             </h2>
 
             <p>
-                Summary of your recorded finances.
+                A summary of your recorded business finances.
             </p>
-
         </div>
 
         <button class="btn"
@@ -2011,11 +2163,10 @@ body.dark .progress{
 
     <div class="stats">
 
-
         <div class="stat-card">
 
             <div class="stat-label">
-                TOTAL INCOME
+                Total Income
             </div>
 
             <div class="stat-value"
@@ -2029,7 +2180,7 @@ body.dark .progress{
         <div class="stat-card">
 
             <div class="stat-label">
-                TOTAL EXPENSES
+                Total Expenses
             </div>
 
             <div class="stat-value"
@@ -2043,7 +2194,7 @@ body.dark .progress{
         <div class="stat-card">
 
             <div class="stat-label">
-                NET PROFIT
+                Net Profit
             </div>
 
             <div class="stat-value"
@@ -2057,7 +2208,7 @@ body.dark .progress{
         <div class="stat-card">
 
             <div class="stat-label">
-                TRANSACTIONS
+                Transactions
             </div>
 
             <div class="stat-value"
@@ -2073,14 +2224,12 @@ body.dark .progress{
     <div class="panel">
 
         <div class="panel-title">
-            Export Your Records
+            Download your records
         </div>
 
         <p class="muted"
-           style="margin:7px 0 15px">
-
-            Download your transaction history as a CSV spreadsheet.
-
+           style="margin:8px 0 15px">
+            Export transaction records into a CSV spreadsheet.
         </p>
 
         <button class="btn"
@@ -2093,9 +2242,7 @@ body.dark .progress{
 </section>
 
 
-<!-- =========================
-     AI ASSISTANT
-========================= -->
+<!-- ================= ASSISTANT ================= -->
 
 <section class="page"
          id="assistant">
@@ -2103,20 +2250,18 @@ body.dark .progress{
     <div class="intro">
 
         <div>
-
             <h2>
                 SpendLens
-                <span>Assistant</span>
+                <em>assistant</em>
             </h2>
 
             <p>
-                Ask questions about your recorded finances.
+                Ask simple questions about your recorded business finances.
             </p>
-
         </div>
 
         <span class="tag">
-            Local Demo
+            Demo assistant
         </span>
 
     </div>
@@ -2124,17 +2269,16 @@ body.dark .progress{
 
     <div class="panel">
 
-
         <div class="panel-head">
 
             <div>
 
                 <div class="panel-title">
-                    ◉ Finance Assistant
+                    ✧ Chat with SpendLens
                 </div>
 
                 <div class="panel-sub">
-                    Ask about income, expenses or profit.
+                    English and simple Roman Urdu questions supported.
                 </div>
 
             </div>
@@ -2146,10 +2290,7 @@ body.dark .progress{
              id="chatBox">
 
             <div class="message">
-
-                Assalam-o-Alaikum! Welcome to SpendLens.
-                Ask me about your income, expenses or profit.
-
+                Assalam-o-Alaikum! Welcome to SpendLens. Ask me about your income, expenses or profit.
             </div>
 
         </div>
@@ -2159,7 +2300,7 @@ body.dark .progress{
 
             <input id="chatInput"
                    maxlength="300"
-                   placeholder="Ask something...">
+                   placeholder="Type your question...">
 
             <button class="btn"
                     onclick="sendMessage()">
@@ -2170,10 +2311,8 @@ body.dark .progress{
 
 
         <p class="muted"
-           style="margin-top:12px">
-
-            This is a local demo assistant.
-
+           style="margin-top:13px">
+            This is a local demo assistant. Real AI responses require a FastAPI backend and an AI model.
         </p>
 
     </div>
@@ -2195,36 +2334,19 @@ body.dark .progress{
 
 <script>
 
-/* =========================
-   STORAGE
-========================= */
-
 const $ = id => document.getElementById(id);
 
-function read(key, fallback){
+const read = (key,fallback) => {
 
     try{
-
-        const value = localStorage.getItem(key);
-
-        return value ? JSON.parse(value) : fallback;
-
-    }catch{
-
+        return JSON.parse(localStorage.getItem(key)) ?? fallback;
+    }
+    catch{
         return fallback;
-
     }
 
-}
+};
 
-function save(key,data){
-
-    localStorage.setItem(
-        key,
-        JSON.stringify(data)
-    );
-
-}
 
 let transactions = read("sl_tx",[]);
 let budgets = read("sl_budgets",[]);
@@ -2232,36 +2354,30 @@ let credits = read("sl_credits",[]);
 
 let cashChart = null;
 let expenseChart = null;
-
 let toastTimer;
 
 
-/* =========================
-   HELPERS
-========================= */
-
-function money(number){
-
-    return "Rs " +
-        Number(number).toLocaleString("en-PK");
-
+function save(key,data){
+    localStorage.setItem(key,JSON.stringify(data));
 }
 
 
-function safe(value){
+function money(n){
+    return "Rs " + Number(n).toLocaleString("en-PK");
+}
 
-    return String(value).replace(
+
+function safe(s){
+
+    return String(s).replace(
         /[&<>"']/g,
-        character => ({
-
+        c => ({
             "&":"&amp;",
             "<":"&lt;",
             ">":"&gt;",
             '"':"&quot;",
             "'":"&#39;"
-
-        }[character])
-
+        }[c])
     );
 
 }
@@ -2275,27 +2391,34 @@ function today(){
 }
 
 
+$("date").value = today();
+
+
+/* ==============================
+   TOAST
+============================== */
+
 function notify(message){
 
-    const toast = $("toast");
+    const el = $("toast");
 
-    toast.textContent = message;
+    el.textContent = message;
 
-    toast.classList.add("show");
+    el.classList.add("show");
 
     clearTimeout(toastTimer);
 
     toastTimer = setTimeout(
-        () => toast.classList.remove("show"),
-        2500
+        () => el.classList.remove("show"),
+        2600
     );
 
 }
 
 
-/* =========================
+/* ==============================
    THEME
-========================= */
+============================== */
 
 function toggleTheme(){
 
@@ -2329,67 +2452,72 @@ if(
 }
 
 
-/* =========================
+/* ==============================
    SIDEBAR
-========================= */
+============================== */
 
 function toggleSidebar(){
 
-    $("sidebar").classList.toggle("open");
+    $("sidebar")
+        .classList
+        .toggle("open");
 
-    $("overlay").classList.toggle("show");
+    $("overlay")
+        .classList
+        .toggle("show");
 
 }
 
 
 function closeSidebar(){
 
-    $("sidebar").classList.remove("open");
+    $("sidebar")
+        .classList
+        .remove("open");
 
-    $("overlay").classList.remove("show");
+    $("overlay")
+        .classList
+        .remove("show");
 
 }
 
 
-/* =========================
+/* ==============================
    NAVIGATION
-========================= */
+============================== */
 
 function navigate(id,button){
 
     document
         .querySelectorAll(".page")
-        .forEach(page =>
-            page.classList.remove("active")
+        .forEach(
+            p => p.classList.remove("active")
         );
-
 
     const page = $(id);
 
     if(!page) return;
 
-
     page.classList.add("active");
 
-
-    const title =
+    const heading =
         page.querySelector("h2")
         ?.textContent
+        .replace(/\s+/g," ")
         .trim()
         || "Dashboard";
 
+    $("pageHeading").textContent =
+        heading;
 
-    $("pageHeading").textContent = title;
-
-    $("crumb").textContent = title;
-
+    $("crumb").textContent =
+        heading;
 
     document
         .querySelectorAll(".nav button")
-        .forEach(btn =>
-            btn.classList.remove("active")
+        .forEach(
+            b => b.classList.remove("active")
         );
-
 
     const navButton =
         button ||
@@ -2397,13 +2525,8 @@ function navigate(id,button){
             `[data-page="${id}"]`
         );
 
-
-    if(navButton){
-
+    if(navButton)
         navButton.classList.add("active");
-
-    }
-
 
     closeSidebar();
 
@@ -2417,9 +2540,9 @@ function navigate(id,button){
 }
 
 
-/* =========================
+/* ==============================
    TOTALS
-========================= */
+============================== */
 
 function totals(){
 
@@ -2427,51 +2550,40 @@ function totals(){
         transactions
         .filter(t => t.type === "income")
         .reduce(
-            (sum,t) => sum + t.amount,
+            (s,t) => s + t.amount,
             0
         );
-
 
     const expenses =
         transactions
         .filter(t => t.type === "expense")
         .reduce(
-            (sum,t) => sum + t.amount,
+            (s,t) => s + t.amount,
             0
         );
 
-
     return {
-
         income,
-
         expenses,
-
         profit:income-expenses
-
     };
 
 }
 
 
-/* =========================
+/* ==============================
    ADD TRANSACTION
-========================= */
-
-$("date").value = today();
-
+============================== */
 
 $("transactionForm")
 .addEventListener(
     "submit",
-    event => {
+    e => {
 
-        event.preventDefault();
-
+        e.preventDefault();
 
         const amount =
             Number($("amount").value);
-
 
         if(
             !Number.isFinite(amount)
@@ -2515,9 +2627,10 @@ $("transactionForm")
         );
 
 
-        event.target.reset();
+        e.target.reset();
 
-        $("date").value = today();
+        $("date").value =
+            today();
 
 
         refresh();
@@ -2525,65 +2638,52 @@ $("transactionForm")
         navigate("dashboard");
 
         notify(
-            "Transaction saved successfully."
+            "Transaction saved successfully!"
         );
 
     }
 );
 
 
-/* =========================
+/* ==============================
    TRANSACTIONS
-========================= */
+============================== */
 
 function renderTransactions(){
 
     const search =
-        (
-            $("searchTransactions")
-            ?.value
-            ||
-            ""
-        )
+        ($("searchTransactions")
+        ?.value || "")
         .toLowerCase();
-
 
     const filter =
         $("filterType")
-        ?.value
-        ||
-        "all";
+        ?.value || "all";
 
 
     const filtered =
         transactions.filter(
+            t =>
 
-            transaction =>
+            (
+                filter === "all"
+                ||
+                t.type === filter
+            )
 
-                (
-                    filter === "all"
-                    ||
-                    transaction.type === filter
-                )
+            &&
 
-                &&
+            (
+                t.description
+                .toLowerCase()
+                .includes(search)
 
-                (
+                ||
 
-                    transaction
-                    .description
-                    .toLowerCase()
-                    .includes(search)
-
-                    ||
-
-                    transaction
-                    .category
-                    .toLowerCase()
-                    .includes(search)
-
-                )
-
+                t.category
+                .toLowerCase()
+                .includes(search)
+            )
         );
 
 
@@ -2595,52 +2695,49 @@ function renderTransactions(){
 
     $("transactionRows")
         .innerHTML =
-
         filtered.length
 
         ?
 
         filtered.map(
-            transaction => `
+            t => `
 
             <tr>
 
                 <td>
                     <b>
-                        ${safe(transaction.description)}
+                        ${safe(t.description)}
                     </b>
                 </td>
 
                 <td>
                     <span class="tag">
-                        ${safe(transaction.category)}
+                        ${safe(t.category)}
                     </span>
                 </td>
 
                 <td>
-                    ${safe(transaction.date)}
+                    ${safe(t.date)}
                 </td>
 
                 <td>
-                    ${safe(transaction.payment)}
+                    ${safe(t.payment)}
                 </td>
 
                 <td class="${
-                    transaction.type === "income"
+                    t.type === "income"
                     ? "green"
                     : "red"
                 }">
 
                     <b>
-
                         ${
-                            transaction.type === "income"
+                            t.type === "income"
                             ? "+"
                             : "-"
                         }
 
-                        ${money(transaction.amount)}
-
+                        ${money(t.amount)}
                     </b>
 
                 </td>
@@ -2654,18 +2751,17 @@ function renderTransactions(){
 
         `
         <tr>
-            <td colspan="5"
+            <td
+                colspan="5"
                 class="empty">
-
-                No transactions found.
-
+                No matching transactions found.
             </td>
         </tr>
         `;
 
 
-    $("recent").innerHTML =
-
+    $("recent")
+        .innerHTML =
         transactions.length
 
         ?
@@ -2673,20 +2769,20 @@ function renderTransactions(){
         transactions
         .slice(0,5)
         .map(
-            transaction => `
+            t => `
 
             <div class="tx-row">
 
                 <div class="tx-info">
 
                     <div class="tx-icon ${
-                        transaction.type === "income"
+                        t.type === "income"
                         ? "in"
                         : "out"
                     }">
 
                         ${
-                            transaction.type === "income"
+                            t.type === "income"
                             ? "↗"
                             : "↙"
                         }
@@ -2697,25 +2793,13 @@ function renderTransactions(){
                     <div>
 
                         <div class="tx-name">
-
-                            ${safe(
-                                transaction.description
-                            )}
-
+                            ${safe(t.description)}
                         </div>
 
                         <div class="tx-detail">
-
-                            ${safe(
-                                transaction.category
-                            )}
-
+                            ${safe(t.category)}
                             ·
-
-                            ${safe(
-                                transaction.date
-                            )}
-
+                            ${safe(t.date)}
                         </div>
 
                     </div>
@@ -2724,18 +2808,18 @@ function renderTransactions(){
 
 
                 <div class="tx-amount ${
-                    transaction.type === "income"
+                    t.type === "income"
                     ? "green"
                     : "red"
                 }">
 
                     ${
-                        transaction.type === "income"
+                        t.type === "income"
                         ? "+"
                         : "-"
                     }
 
-                    ${money(transaction.amount)}
+                    ${money(t.amount)}
 
                 </div>
 
@@ -2749,63 +2833,54 @@ function renderTransactions(){
 
         `
         <div class="empty">
-
             No transactions yet.
-            Add your first transaction.
-
+            Add your first record to get started.
         </div>
         `;
 
 }
 
 
-/* =========================
+/* ==============================
    CHARTS
-========================= */
+============================== */
 
 function renderCharts(){
 
     const dark =
-        document.body
-        .classList
-        .contains("dark");
+        document.body.classList.contains(
+            "dark"
+        );
 
 
     const grid =
         dark
         ? "rgba(255,255,255,.07)"
-        : "rgba(16,24,40,.08)";
+        : "rgba(100,116,139,.13)";
 
 
     const text =
         dark
-        ? "#8d9ab0"
-        : "#667085";
+        ? "#94a3b8"
+        : "#6b7280";
 
 
-    const data = totals();
+    const t = totals();
 
-
-    const categories = {};
+    const cats = {};
 
 
     transactions
-    .filter(t => t.type === "expense")
+    .filter(
+        x => x.type === "expense"
+    )
     .forEach(
-        transaction => {
+        x => {
 
-            categories[
-                transaction.category
-            ] =
-                (
-                    categories[
-                        transaction.category
-                    ]
-                    ||
-                    0
-                )
+            cats[x.category] =
+                (cats[x.category] || 0)
                 +
-                transaction.amount;
+                x.amount;
 
         }
     );
@@ -2813,7 +2888,6 @@ function renderCharts(){
 
     if(cashChart)
         cashChart.destroy();
-
 
     if(expenseChart)
         expenseChart.destroy();
@@ -2833,25 +2907,28 @@ function renderCharts(){
                         "Expenses"
                     ],
 
-                    datasets:[{
+                    datasets:[
+                        {
 
-                        data:[
-                            data.income,
-                            data.expenses
-                        ],
+                            data:[
+                                t.income,
+                                t.expenses
+                            ],
 
-                        backgroundColor:[
-                            "#2563eb",
-                            "#f04438"
-                        ],
+                            backgroundColor:[
+                                "#2563eb",
+                                "#f97316"
+                            ],
 
-                        borderRadius:8,
+                            borderRadius:8,
 
-                        maxBarThickness:65
+                            maxBarThickness:60
 
-                    }]
+                        }
+                    ]
 
                 },
+
 
                 options:{
 
@@ -2869,10 +2946,7 @@ function renderCharts(){
 
                         x:{
                             ticks:{
-                                color:text,
-                                font:{
-                                    size:10
-                                }
+                                color:text
                             },
 
                             grid:{
@@ -2885,10 +2959,7 @@ function renderCharts(){
                             beginAtZero:true,
 
                             ticks:{
-                                color:text,
-                                font:{
-                                    size:9
-                                }
+                                color:text
                             },
 
                             grid:{
@@ -2915,33 +2986,32 @@ function renderCharts(){
                 data:{
 
                     labels:
-                        Object.keys(
-                            categories
-                        ),
+                        Object.keys(cats),
 
-                    datasets:[{
+                    datasets:[
+                        {
 
-                        data:
-                            Object.values(
-                                categories
-                            ),
+                            data:
+                                Object.values(cats),
 
-                        backgroundColor:[
-                            "#2563eb",
-                            "#06b6d4",
-                            "#12b76a",
-                            "#f79009",
-                            "#f04438",
-                            "#7c3aed"
-                        ],
+                            backgroundColor:[
+                                "#2563eb",
+                                "#7c3aed",
+                                "#16a34a",
+                                "#ea580c",
+                                "#db2777",
+                                "#0891b2"
+                            ],
 
-                        borderWidth:0,
+                            borderWidth:0,
 
-                        hoverOffset:7
+                            hoverOffset:7
 
-                    }]
+                        }
+                    ]
 
                 },
+
 
                 options:{
 
@@ -2949,7 +3019,7 @@ function renderCharts(){
 
                     maintainAspectRatio:false,
 
-                    cutout:"72%",
+                    cutout:"70%",
 
                     plugins:{
 
@@ -2983,15 +3053,14 @@ function renderCharts(){
 }
 
 
-/* =========================
+/* ==============================
    BUDGETS
-========================= */
+============================== */
 
 function addBudget(){
 
     const category =
         $("budgetCategory").value;
-
 
     const amount =
         Number(
@@ -3016,13 +3085,12 @@ function addBudget(){
 
     if(
         budgets.some(
-            budget =>
-                budget.category === category
+            b => b.category === category
         )
     ){
 
         notify(
-            "Budget already exists."
+            "A budget for this category already exists."
         );
 
         return;
@@ -3031,11 +3099,8 @@ function addBudget(){
 
 
     budgets.push({
-
         category,
-
         amount
-
     });
 
 
@@ -3050,7 +3115,7 @@ function addBudget(){
     renderBudgets();
 
     notify(
-        "Budget created successfully."
+        "Budget created!"
     );
 
 }
@@ -3058,134 +3123,124 @@ function addBudget(){
 
 function renderBudgets(){
 
-    $("budgetList").innerHTML =
+    $("budgetList")
+    .innerHTML =
 
-        budgets.length
+    budgets.map(
+        (b,i) => {
 
-        ?
-
-        budgets
-        .map(
-            (budget,index) => {
-
-                const spent =
-                    transactions
-                    .filter(
-                        transaction =>
-                            transaction.type === "expense"
-                            &&
-                            transaction.category
-                            ===
-                            budget.category
-                    )
-                    .reduce(
-                        (sum,t) =>
-                            sum + t.amount,
-                        0
-                    );
+            const spent =
+                transactions
+                .filter(
+                    t =>
+                    t.type === "expense"
+                    &&
+                    t.category === b.category
+                )
+                .reduce(
+                    (s,t) =>
+                    s + t.amount,
+                    0
+                );
 
 
-                const percent =
-                    Math.min(
-                        100,
-                        spent / budget.amount * 100
-                    );
+            const pct =
+                Math.min(
+                    100,
+                    spent / b.amount * 100
+                );
 
 
-                return `
+            return `
 
-                <div class="budget-item">
+            <div class="budget-item">
 
-                    <div class="budget-top">
+                <div class="budget-top">
 
-                        <b>
-                            ${safe(
-                                budget.category
-                            )}
-                        </b>
+                    <b>
+                        ${safe(b.category)}
+                    </b>
 
-                        <span>
-                            ${money(spent)}
-                            /
-                            ${money(budget.amount)}
-                        </span>
-
-                    </div>
-
-
-                    <div class="progress">
-
-                        <span
-                            style="
-                                width:${percent}%
-                            ">
-                        </span>
-
-                    </div>
-
-
-                    <div class="muted">
-
-                        ${percent.toFixed(0)}%
-                        used
-
-                        ·
-
-                        ${
-                            spent > budget.amount
-
-                            ?
-
-                            `<span class="red">
-                                Budget exceeded
-                            </span>`
-
-                            :
-
-                            money(
-                                Math.max(
-                                    0,
-                                    budget.amount - spent
-                                )
-                            )
-                            +
-                            " remaining"
-                        }
-
-
-                        <button
-                            class="btn-danger"
-                            onclick="removeBudget(${index})"
-                            style="float:right">
-
-                            Remove
-
-                        </button>
-
-                    </div>
+                    <span>
+                        ${money(spent)}
+                        /
+                        ${money(b.amount)}
+                    </span>
 
                 </div>
 
-                `;
 
-            }
-        )
-        .join("")
+                <div class="progress">
 
-        :
+                    <span
+                        style="width:${pct}%">
+                    </span>
 
-        `
-        <div class="empty">
+                </div>
 
-            No budgets yet.
 
-        </div>
-        `;
+                <div class="muted">
+
+                    ${pct.toFixed(0)}%
+                    used
+
+                    ·
+
+                    ${
+                        spent > b.amount
+
+                        ?
+
+                        `<span class="red">
+                            Budget exceeded
+                        </span>`
+
+                        :
+
+                        `
+                        ${money(
+                            Math.max(
+                                0,
+                                b.amount-spent
+                            )
+                        )}
+                        remaining
+                        `
+                    }
+
+
+                    <button
+                        class="btn-danger"
+                        onclick="removeBudget(${i})"
+                        style="float:right">
+
+                        Remove
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            `;
+
+        }
+    )
+    .join("")
+
+    ||
+
+    `
+    <div class="empty">
+        No budgets yet.
+        Create one to start tracking spending.
+    </div>
+    `;
 
 }
 
 
-function removeBudget(index){
+function removeBudget(i){
 
     if(
         !confirm(
@@ -3195,7 +3250,7 @@ function removeBudget(index){
         return;
 
 
-    budgets.splice(index,1);
+    budgets.splice(i,1);
 
     save(
         "sl_budgets",
@@ -3211,9 +3266,9 @@ function removeBudget(index){
 }
 
 
-/* =========================
+/* ==============================
    UDHAAR
-========================= */
+============================== */
 
 function addCredit(){
 
@@ -3222,12 +3277,10 @@ function addCredit(){
         .value
         .trim();
 
-
     const amount =
         Number(
             $("creditAmount").value
         );
-
 
     const due =
         $("dueDate").value;
@@ -3242,7 +3295,7 @@ function addCredit(){
     ){
 
         notify(
-            "Enter customer name and valid amount."
+            "Enter a customer name and valid amount."
         );
 
         return;
@@ -3290,161 +3343,155 @@ function renderCredits(){
     const outstanding =
         credits
         .filter(
-            credit =>
-                !credit.paid
+            c => !c.paid
         )
         .reduce(
-            (sum,credit) =>
-                sum + credit.amount,
+            (s,c) =>
+            s + c.amount,
             0
         );
 
 
-    $("creditList").innerHTML = `
+    $("creditList")
+    .innerHTML =
 
-        <div class="insight">
+    `
 
-            <h4>
-                Outstanding Balance
-            </h4>
+    <div class="insight-card">
 
-            <p style="
-                color:var(--text);
-                font-size:17px;
-                font-weight:800;
+        <h4>
+            Outstanding balance
+        </h4>
+
+        <p
+            style="
+            font-size:16px;
+            font-weight:700;
+            color:var(--text)
             ">
 
-                ${money(outstanding)}
+            ${money(outstanding)}
 
-            </p>
+        </p>
 
-        </div>
+    </div>
 
-        ${
-            credits.length
+    `
 
-            ?
+    +
 
-            credits.map(
-                (credit,index) => {
+    (
 
-                    const overdue =
-                        !credit.paid
-                        &&
-                        credit.due
-                        &&
-                        credit.due < today();
+        credits.map(
+            (c,i) => {
+
+                const overdue =
+                    !c.paid
+                    &&
+                    c.due
+                    &&
+                    c.due < today();
 
 
-                    return `
+                return `
 
-                    <div class="tx-row">
+                <div class="tx-row">
 
-                        <div>
+                    <div>
 
-                            <div class="tx-name">
-
-                                ${safe(
-                                    credit.name
-                                )}
-
-                            </div>
-
-                            <div class="tx-detail">
-
-                                Due:
-                                ${safe(
-                                    credit.due
-                                    ||
-                                    "Not set"
-                                )}
-
-                                ·
-
-                                <span class="${
-                                    credit.paid
-                                    ? "green"
-                                    : overdue
-                                    ? "red"
-                                    : ""
-                                }">
-
-                                    ${
-                                        credit.paid
-                                        ? "Paid"
-                                        : overdue
-                                        ? "Overdue"
-                                        : "Pending"
-                                    }
-
-                                </span>
-
-                            </div>
-
+                        <div class="tx-name">
+                            ${safe(c.name)}
                         </div>
 
+                        <div class="tx-detail">
 
-                        <div style="
-                            text-align:right;
-                        ">
+                            Due:
+                            ${safe(
+                                c.due ||
+                                "Not set"
+                            )}
 
-                            <b>
-                                ${money(
-                                    credit.amount
-                                )}
-                            </b>
+                            ·
 
-                            <br>
-
-                            <button
-                                class="btn-outline"
-                                style="margin-top:6px"
-                                onclick="togglePaid(${index})">
+                            <span class="${
+                                c.paid
+                                ? "green"
+                                : overdue
+                                ? "red"
+                                : ""
+                            }">
 
                                 ${
-                                    credit.paid
-                                    ? "Undo"
-                                    : "Mark Paid"
+                                    c.paid
+                                    ? "Paid"
+                                    : overdue
+                                    ? "Overdue"
+                                    : "Pending"
                                 }
 
-                            </button>
+                            </span>
 
                         </div>
 
                     </div>
 
-                    `;
 
-                }
-            ).join("")
+                    <div
+                        style="
+                        text-align:right
+                        ">
 
-            :
+                        <b>
+                            ${money(c.amount)}
+                        </b>
 
-            `
-            <div class="empty">
+                        <br>
 
-                No customer credit records yet.
+                        <button
+                            class="btn-outline"
+                            style="margin-top:6px"
+                            onclick="togglePaid(${i})">
 
-            </div>
-            `
-        }
+                            ${
+                                c.paid
+                                ? "Undo"
+                                : "Mark paid"
+                            }
 
-    `;
+                        </button>
+
+                    </div>
+
+                </div>
+
+                `;
+
+            }
+        )
+        .join("")
+
+        ||
+
+        `
+        <div class="empty">
+            No customer credit records yet.
+        </div>
+        `
+
+    );
 
 }
 
 
-function togglePaid(index){
+function togglePaid(i){
 
-    credits[index].paid =
-        !credits[index].paid;
-
+    credits[i].paid =
+        !credits[i].paid;
 
     save(
         "sl_credits",
         credits
     );
-
 
     renderCredits();
 
@@ -3455,72 +3502,56 @@ function togglePaid(index){
 }
 
 
-/* =========================
+/* ==============================
    INSIGHTS
-========================= */
+============================== */
 
 function renderInsights(){
 
-    const data = totals();
+    const t = totals();
 
 
     $("profitInsight")
         .textContent =
 
-        `Recorded income is ${money(
-            data.income
-        )}, expenses are ${money(
-            data.expenses
-        )}, and net profit is ${money(
-            data.profit
-        )}.`;
+        `Your recorded income is ${money(t.income)}, expenses are ${money(t.expenses)}, and net profit is ${money(t.profit)}.`;
 
 
-    const categories = {};
+    const cats = {};
 
 
     transactions
     .filter(
-        transaction =>
-            transaction.type === "expense"
+        x => x.type === "expense"
     )
     .forEach(
-        transaction => {
+        x => {
 
-            categories[
-                transaction.category
-            ] =
-                (
-                    categories[
-                        transaction.category
-                    ]
-                    ||
-                    0
-                )
+            cats[x.category] =
+                (cats[x.category] || 0)
                 +
-                transaction.amount;
+                x.amount;
 
         }
     );
 
 
-    const largest =
-        Object
-        .entries(categories)
+    const top =
+        Object.entries(cats)
         .sort(
             (a,b) =>
-                b[1] - a[1]
+            b[1] - a[1]
         )[0];
 
 
     $("expenseInsight")
         .textContent =
 
-        largest
+        top
 
         ?
 
-        `${largest[0]} is your largest recorded expense category at ${money(largest[1])}.`
+        `${top[0]} is your largest recorded expense category at ${money(top[1])}. Consider reviewing these costs.`
 
         :
 
@@ -3529,9 +3560,9 @@ function renderInsights(){
 }
 
 
-/* =========================
-   CSV EXPORT
-========================= */
+/* ==============================
+   CSV
+============================== */
 
 function exportCSV(){
 
@@ -3551,115 +3582,109 @@ function exportCSV(){
         "Type,Amount,Category,Description,Date,Payment",
 
         ...transactions.map(
-            transaction =>
+            t => [
 
-                [
+                t.type,
 
-                    transaction.type,
+                t.amount,
 
-                    transaction.amount,
+                t.category,
 
-                    transaction.category,
+                t.description,
 
-                    transaction.description,
+                t.date,
 
-                    transaction.date,
+                t.payment
 
-                    transaction.payment
-
-                ]
-                .map(
-                    value =>
-                        `"${String(value)
-                        .replace(/"/g,'""')}"`
+            ]
+            .map(
+                v =>
+                '"' +
+                String(v)
+                .replace(
+                    /"/g,
+                    '""'
                 )
-                .join(",")
-
+                +
+                '"'
+            )
+            .join(",")
         )
 
     ];
 
 
-    const blob =
-        new Blob(
-            [
-                "\uFEFF" +
-                lines.join("\n")
-            ],
-            {
-                type:
+    const url =
+        URL.createObjectURL(
+            new Blob(
+                [
+                    "\uFEFF" +
+                    lines.join("\n")
+                ],
+                {
+                    type:
                     "text/csv;charset=utf-8"
-            }
+                }
+            )
         );
 
 
-    const url =
-        URL.createObjectURL(blob);
-
-
-    const link =
+    const a =
         document.createElement("a");
 
+    a.href = url;
 
-    link.href = url;
-
-    link.download =
+    a.download =
         "spendlens-report.csv";
 
-
-    link.click();
+    a.click();
 
 
     setTimeout(
         () =>
-            URL.revokeObjectURL(url),
+        URL.revokeObjectURL(url),
         1000
     );
 
 
     notify(
-        "CSV report exported."
+        "Your CSV report is ready."
     );
 
 }
 
 
-/* =========================
+/* ==============================
    ASSISTANT
-========================= */
+============================== */
 
 function sendMessage(){
 
     const input =
         $("chatInput");
 
-
-    const message =
+    const msg =
         input.value.trim();
 
 
-    if(!message)
+    if(!msg)
         return;
 
 
     const box =
         $("chatBox");
 
-
-    const data =
+    const t =
         totals();
 
-
-    const question =
-        message.toLowerCase();
+    const q =
+        msg.toLowerCase();
 
 
     box.innerHTML += `
 
         <div class="message user">
-
-            ${safe(message)}
-
+            ${safe(msg)}
         </div>
 
     `;
@@ -3669,54 +3694,39 @@ function sendMessage(){
 
 
     if(
-        /income|kamai|sale/.test(
-            question
-        )
+        /income|kamai|sale/
+        .test(q)
     ){
 
         answer =
-            `Your recorded income is ${money(
-                data.income
-            )}.`;
+            `Your recorded income is ${money(t.income)}.`;
 
     }
 
     else if(
-        /expense|kharcha/.test(
-            question
-        )
+        /expense|kharcha/
+        .test(q)
     ){
 
         answer =
-            `Your recorded expenses are ${money(
-                data.expenses
-            )}.`;
+            `Your recorded expenses are ${money(t.expenses)}.`;
 
     }
 
     else if(
-        /profit|munafa/.test(
-            question
-        )
+        /profit|munafa/
+        .test(q)
     ){
 
         answer =
-            `Your recorded net profit is ${money(
-                data.profit
-            )}.`;
+            `Your recorded net profit is ${money(t.profit)}.`;
 
     }
 
     else{
 
         answer =
-            `You have ${transactions.length} transactions. Income: ${money(
-                data.income
-            )}. Expenses: ${money(
-                data.expenses
-            )}. Profit: ${money(
-                data.profit
-            )}.`;
+            `You have ${transactions.length} transactions. Income: ${money(t.income)}. Expenses: ${money(t.expenses)}. Profit: ${money(t.profit)}.`;
 
     }
 
@@ -3724,9 +3734,7 @@ function sendMessage(){
     box.innerHTML += `
 
         <div class="message">
-
             ${answer}
-
         </div>
 
     `;
@@ -3743,44 +3751,36 @@ function sendMessage(){
 $("chatInput")
 .addEventListener(
     "keydown",
-    event => {
+    e => {
 
-        if(
-            event.key === "Enter"
-        ){
-
+        if(e.key === "Enter")
             sendMessage();
-
-        }
 
     }
 );
 
 
-/* =========================
+/* ==============================
    REFRESH
-========================= */
+============================== */
 
 function refresh(){
 
-    const data =
+    const t =
         totals();
 
 
     $("income")
         .textContent =
-        money(data.income);
-
+        money(t.income);
 
     $("expenses")
         .textContent =
-        money(data.expenses);
-
+        money(t.expenses);
 
     $("profit")
         .textContent =
-        money(data.profit);
-
+        money(t.profit);
 
     $("count")
         .textContent =
@@ -3789,18 +3789,15 @@ function refresh(){
 
     $("rIncome")
         .textContent =
-        money(data.income);
-
+        money(t.income);
 
     $("rExpenses")
         .textContent =
-        money(data.expenses);
-
+        money(t.expenses);
 
     $("rProfit")
         .textContent =
-        money(data.profit);
-
+        money(t.profit);
 
     $("rCount")
         .textContent =
@@ -3820,9 +3817,9 @@ function refresh(){
 }
 
 
-/* =========================
-   INITIAL LOAD
-========================= */
+/* ==============================
+   START
+============================== */
 
 refresh();
 
